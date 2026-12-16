@@ -1,0 +1,5 @@
+# Needed to train a model and to run the API with a trained model.
+-r requirements.txt
+# Same version the shipped models/sajilo_baseline.joblib was trained with. A pickle loads
+# cleanly only on the version that saved it. If you retrain on a newer version, change this pin to match.
+scikit-learn==1.6.1
