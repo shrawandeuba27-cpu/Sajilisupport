@@ -1,0 +1,113 @@
+message_id,raw_text,category,urgency,source
+SYN-0028,"mero saman ajhai aayena, courier le k vanyo?",delivery_delay,medium,synthetic_template
+SYN-0012,refund kaha xa? 10 din vayo paisa aayena,refund_request,high,synthetic_template
+SYN-0096,"yo product damage vayera aayo, kharab xa",product_complaint,medium,synthetic_template
+SYN-0076,mero card bata paisa hacked account le nikalyo jasto lagxa,fraud_alert,critical,synthetic_template
+SYN-0078,"yo scam jasto lagxa, mero account bata paisa geyo malai thaha nabhaikai",fraud_alert,critical,synthetic_template
+SYN-0112,"customer care number kati ho, malai sodhnu thiyo",general_question,low,synthetic_template
+SYN-0007,"paisa katiyo, order status still pending xa, k vayo?",payment_failure,high,synthetic_template
+SYN-0018,cancel gareko order ko refund kaha xa didi?,refund_request,high,synthetic_template
+SYN-0077,"yo scam jasto lagxa, mero account bata paisa geyo malai thaha nabhaikai",fraud_alert,critical,synthetic_template
+SYN-0081,"meri subscription khud renew ho gayi, cancel karo please",subscription_issue,medium,synthetic_template
+SYN-0066,"app bar bar crash ho raha hai, kya karu",technical_issue,medium,synthetic_template
+SYN-0103,yesto vayo vane ma app delete garxu,general_question,low,synthetic_template
+SYN-0024,"order #B4471 abhi tak nahi pahuncha, kya hua?",delivery_delay,medium,synthetic_template
+SYN-0094,kati paisa lagxa yo service ko lagi?,pricing_question,low,synthetic_template
+SYN-0046,"cancel kaise karu order ko, batao please",order_cancellation,low,synthetic_template
+SYN-0101,"product photo ma dekhiyeko jasto xaina, kharab quality",product_complaint,medium,synthetic_template
+SYN-0079,"subscription auto renew vayo, paisa firta garnus",subscription_issue,medium,synthetic_template
+SYN-0045,"cancel kaise karu order ko, batao please",order_cancellation,low,synthetic_template
+SYN-0097,"mera product wrong item nikla, galat samaan aaya",product_complaint,medium,synthetic_template
+SYN-0064,"app hang vairaxa, login nai hudaina",technical_issue,medium,synthetic_template
+SYN-0004,payment Rs 500 deduct vayo tara order confirm hudaina,payment_failure,high,synthetic_template
+SYN-0070,"app itna slow chal raha hai, bug lagta hai",technical_issue,medium,synthetic_template
+SYN-0034,"order status kya hai abhi, thoda batana",wheres_my_order,low,synthetic_template
+SYN-0021,maile order gareko 10 din vayo ajhai aayena,delivery_delay,medium,synthetic_template
+SYN-0035,"mera parcel kaha pahuncha, koi update hai?",wheres_my_order,low,synthetic_template
+SYN-0008,"paisa katiyo, order status still pending xa, k vayo?",payment_failure,high,synthetic_template
+SYN-0062,"password bhool gaya, reset bhi nahi ho pa raha",password_reset,medium,synthetic_template
+SYN-0068,"screen freeze vayo, kei pani kaam gardaina",technical_issue,medium,synthetic_template
+SYN-0032,"mero order #D2210 kaha xa, track garna sakinna",wheres_my_order,low,synthetic_template
+SYN-0036,"mera parcel kaha pahuncha, koi update hai?",wheres_my_order,low,synthetic_template
+SYN-0075,mero card bata paisa hacked account le nikalyo jasto lagxa,fraud_alert,critical,synthetic_template
+SYN-0055,mene 2 baar try kiya password reset nahi ho raha,password_reset,medium,synthetic_template
+SYN-0104,yesto vayo vane ma app delete garxu,general_question,low,synthetic_template
+SYN-0030,order deliver hona chahiye tha but abhi tak nahi mila,delivery_delay,medium,synthetic_template
+SYN-0005,mera payment deduct ho gaya but order confirm nahi hua,payment_failure,high,synthetic_template
+SYN-0058,password reset link aairaheko xaina mero email ma,password_reset,medium,synthetic_template
+SYN-0061,"password bhool gaya, reset bhi nahi ho pa raha",password_reset,medium,synthetic_template
+SYN-0003,payment Rs 150 deduct vayo tara order confirm hudaina,payment_failure,high,synthetic_template
+SYN-0002,maile paisa tirisake but order confirm bhayena,payment_failure,high,synthetic_template
+SYN-0010,"amount deduct vaisakyo account bata, order chai aayena confirm",payment_failure,high,synthetic_template
+SYN-0013,"maine refund maga tha, abhi tak paisa wapas nahi aaya",refund_request,high,synthetic_template
+SYN-0015,"mero refund kina aayena ajhai, 2 din vayo",refund_request,high,synthetic_template
+SYN-0020,"paisa refund ko liye maine bola tha, kuch nahi hua abhi tak",refund_request,high,synthetic_template
+SYN-0102,"product photo ma dekhiyeko jasto xaina, kharab quality",product_complaint,medium,synthetic_template
+SYN-0072,"kunai fraud transaction dekheko, mero account bata paisa geyo",fraud_alert,critical,synthetic_template
+SYN-0022,maile order gareko 2 din vayo ajhai aayena,delivery_delay,medium,synthetic_template
+SYN-0089,subscription ko cost kati parcha monthly?,pricing_question,low,synthetic_template
+SYN-0090,subscription ko cost kati parcha monthly?,pricing_question,low,synthetic_template
+SYN-0084,"auto-renewal band garnu paryo, paisa katiyo bina bataeko",subscription_issue,medium,synthetic_template
+SYN-0059,"OTP nai aairaxaina, login kasari garne?",password_reset,medium,synthetic_template
+SYN-0019,"paisa refund ko liye maine bola tha, kuch nahi hua abhi tak",refund_request,high,synthetic_template
+SYN-0108,"support team ले कहिल्यै जवाफ दिँदैन, frustrating छ",general_question,low,synthetic_template
+SYN-0092,naya plan ko price batao please,pricing_question,low,synthetic_template
+SYN-0011,refund kaha xa? 10 din vayo paisa aayena,refund_request,high,synthetic_template
+SYN-0048,mera account block ho gaya reason bhi nahi bataya,account_problem,high,synthetic_template
+SYN-0057,password reset link aairaheko xaina mero email ma,password_reset,medium,synthetic_template
+SYN-0051,"account access nai chaina, block bhayeko chha kya?",account_problem,high,synthetic_template
+SYN-0031,"mero order #B4471 kaha xa, track garna sakinna",wheres_my_order,low,synthetic_template
+SYN-0109,"kunai help chaiyeko thiyo, general question ho",general_question,low,synthetic_template
+SYN-0014,"maine refund maga tha, abhi tak paisa wapas nahi aaya",refund_request,high,synthetic_template
+SYN-0044,"order #D2210 cancel garnu paryo, kripaya sahayog garnus",order_cancellation,low,synthetic_template
+SYN-0063,"app hang vairaxa, login nai hudaina",technical_issue,medium,synthetic_template
+SYN-0029,order deliver hona chahiye tha but abhi tak nahi mila,delivery_delay,medium,synthetic_template
+SYN-0060,"OTP nai aairaxaina, login kasari garne?",password_reset,medium,synthetic_template
+SYN-0083,"auto-renewal band garnu paryo, paisa katiyo bina bataeko",subscription_issue,medium,synthetic_template
+SYN-0099,quality itni kharab kyu hai is product ki,product_complaint,medium,synthetic_template
+SYN-0027,"mero saman ajhai aayena, courier le k vanyo?",delivery_delay,medium,synthetic_template
+SYN-0037,"order kati bela aauxa, malai thaha chaina",wheres_my_order,low,synthetic_template
+SYN-0111,"customer care number kati ho, malai sodhnu thiyo",general_question,low,synthetic_template
+SYN-0105,"kaam nai gardaina yo app, useless lagxa",general_question,low,synthetic_template
+SYN-0107,"support team ले कहिल्यै जवाफ दिँदैन, frustrating छ",general_question,low,synthetic_template
+SYN-0082,"meri subscription khud renew ho gayi, cancel karo please",subscription_issue,medium,synthetic_template
+SYN-0087,"yesko price kati ho, discount xa ki?",pricing_question,low,synthetic_template
+SYN-0073,"maine dekha ek unauthorized transaction, paisa chala gaya",fraud_alert,critical,synthetic_template
+SYN-0023,"order #C9981 abhi tak nahi pahuncha, kya hua?",delivery_delay,medium,synthetic_template
+SYN-0049,"mero account suddenly suspend vayo, kina?",account_problem,high,synthetic_template
+SYN-0054,"login garda account blocked vanchha, k vayo malai?",account_problem,high,synthetic_template
+SYN-0110,"kunai help chaiyeko thiyo, general question ho",general_question,low,synthetic_template
+SYN-0017,cancel gareko order ko refund kaha xa didi?,refund_request,high,synthetic_template
+SYN-0071,"kunai fraud transaction dekheko, mero account bata paisa geyo",fraud_alert,critical,synthetic_template
+SYN-0038,"order kati bela aauxa, malai thaha chaina",wheres_my_order,low,synthetic_template
+SYN-0052,"account access nai chaina, block bhayeko chha kya?",account_problem,high,synthetic_template
+SYN-0042,"mujhe ye order cancel karna hai, please help",order_cancellation,low,synthetic_template
+SYN-0053,"login garda account blocked vanchha, k vayo malai?",account_problem,high,synthetic_template
+SYN-0040,"bhai order cancel garna man xa, kasari garne?",order_cancellation,low,synthetic_template
+SYN-0065,"app bar bar crash ho raha hai, kya karu",technical_issue,medium,synthetic_template
+SYN-0039,"bhai order cancel garna man xa, kasari garne?",order_cancellation,low,synthetic_template
+SYN-0016,"mero refund kina aayena ajhai, 3 din vayo",refund_request,high,synthetic_template
+SYN-0085,"plan automatically renew vayo, malai thaha thiyena",subscription_issue,medium,synthetic_template
+SYN-0041,"mujhe ye order cancel karna hai, please help",order_cancellation,low,synthetic_template
+SYN-0080,"subscription auto renew vayo, paisa firta garnus",subscription_issue,medium,synthetic_template
+SYN-0043,"order #D2210 cancel garnu paryo, kripaya sahayog garnus",order_cancellation,low,synthetic_template
+SYN-0098,"mera product wrong item nikla, galat samaan aaya",product_complaint,medium,synthetic_template
+SYN-0009,"amount deduct vaisakyo account bata, order chai aayena confirm",payment_failure,high,synthetic_template
+SYN-0106,"kaam nai gardaina yo app, useless lagxa",general_question,low,synthetic_template
+SYN-0047,mera account block ho gaya reason bhi nahi bataya,account_problem,high,synthetic_template
+SYN-0026,"delivery itna late kyu ho rahi hai, 3 din ho gaye",delivery_delay,medium,synthetic_template
+SYN-0086,"plan automatically renew vayo, malai thaha thiyena",subscription_issue,medium,synthetic_template
+SYN-0100,quality itni kharab kyu hai is product ki,product_complaint,medium,synthetic_template
+SYN-0095,"yo product damage vayera aayo, kharab xa",product_complaint,medium,synthetic_template
+SYN-0093,kati paisa lagxa yo service ko lagi?,pricing_question,low,synthetic_template
+SYN-0088,"yesko price kati ho, discount xa ki?",pricing_question,low,synthetic_template
+SYN-0069,"app itna slow chal raha hai, bug lagta hai",technical_issue,medium,synthetic_template
+SYN-0067,"screen freeze vayo, kei pani kaam gardaina",technical_issue,medium,synthetic_template
+SYN-0001,maile paisa tirisake but order confirm bhayena,payment_failure,high,synthetic_template
+SYN-0056,mene 2 baar try kiya password reset nahi ho raha,password_reset,medium,synthetic_template
+SYN-0091,naya plan ko price batao please,pricing_question,low,synthetic_template
+SYN-0006,mera payment deduct ho gaya but order confirm nahi hua,payment_failure,high,synthetic_template
+SYN-0033,"order status kya hai abhi, thoda batana",wheres_my_order,low,synthetic_template
+SYN-0025,"delivery itna late kyu ho rahi hai, 7 din ho gaye",delivery_delay,medium,synthetic_template
+SYN-0074,"maine dekha ek unauthorized transaction, paisa chala gaya",fraud_alert,critical,synthetic_template
+SYN-0050,"mero account suddenly suspend vayo, kina?",account_problem,high,synthetic_template
