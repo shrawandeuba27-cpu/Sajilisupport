@@ -1,0 +1,90 @@
+message_id,raw_text,category,urgency,source,ui_category
+G2-0001,"ma le order gareko juta 12 dinma aayena, delivery wala ko number pani uthdaina",delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0002,"dashain ma gift pathauna thiyo, parcel ajhai kathmandu hub ma ne chha",delivery_delay,high,synthetic_handwritten_gold,Delivery
+G2-0003,"bhanya thyo 2 din ma aaucha re, ek hapta vayo khai ta",delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0004,"still waiting for my package, a week late now",delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0005,parcel kaha ghumdai xa ho? updates nai chaina,delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0006,dai tracking ma 'out for delivery' vanera 3 din vayo,delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0007,"order ra aayena, ke bhayo vanera ta bhandinus",delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0008,"mero saman pokhara ma atkeko xa jasto, aghi badheko chaina",delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0009,"tapai haru ko delivery ekdam slow xa, yo ta 10 din vayo",delivery_delay,high,synthetic_handwritten_gold,Delivery
+G2-0010,courier bhai le kahile aauchu vanera jhutho bhanyo,delivery_delay,medium,synthetic_handwritten_gold,Delivery
+G2-0011,mero kurtha ko tracking id k ho? kaha pugyo herdinus,wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0012,"order ko updates chahiyo, dispatch vayo?",wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0013,can i know where my shoes currently are?,wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0014,order ko tracking link pathaidinu hola,wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0015,aaja ko order aaja nai aauxa ki vandai thiye? status sodhna,wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0016,confirm vayeko mail aayo tara aagadi ko kura kei aayena,wheres_my_order,low,synthetic_handwritten_gold,Order
+G2-0017,"paisa pharkaidinu paryo, product chaidaina",refund_request,high,synthetic_handwritten_gold,Refund
+G2-0018,refund aayo vanera sms aayo tara bank ma dekhidaina,refund_request,high,synthetic_handwritten_gold,Refund
+G2-0019,cancelled order ko amount kahile aauxa? 2 hapta vayo,refund_request,high,synthetic_handwritten_gold,Refund
+G2-0020,"please process my refund, i've sent the item back",refund_request,medium,synthetic_handwritten_gold,Refund
+G2-0021,paisa wapas aaucha ki aaudaina? clear bhanidinus,refund_request,medium,synthetic_handwritten_gold,Refund
+G2-0022,"return gareko saman pugyo vanyo, refund chai kaha?",refund_request,medium,synthetic_handwritten_gold,Refund
+G2-0023,"order cancel garidinus, aaile nai",order_cancellation,medium,synthetic_handwritten_gold,Cancellation
+G2-0024,"i placed the order twice by mistake, please cancel one",order_cancellation,medium,synthetic_handwritten_gold,Cancellation
+G2-0025,"wrong address halechu, order roki dinus plij",order_cancellation,high,synthetic_handwritten_gold,Cancellation
+G2-0026,"yo order ma mero mann pherieko, cancel garnu paryo",order_cancellation,medium,synthetic_handwritten_gold,Cancellation
+G2-0027,cancel garna milchha ki ship vaisakyo?,order_cancellation,low,synthetic_handwritten_gold,Cancellation
+G2-0028,eSewa bata tireko ho tara failed dekhaayo ani paisa chai katyo,payment_failure,high,synthetic_handwritten_gold,Payment
+G2-0029,"payment gayena, error aayo bar bar",payment_failure,medium,synthetic_handwritten_gold,Payment
+G2-0030,khalti le charge garyo ra order create vayena,payment_failure,high,synthetic_handwritten_gold,Payment
+G2-0031,bank bata katiyo tara order pending ma xa,payment_failure,high,synthetic_handwritten_gold,Payment
+G2-0032,my card keeps getting declined on your site,payment_failure,medium,synthetic_handwritten_gold,Payment
+G2-0033,"payment gateway ma stuck vayo, k garne?",payment_failure,medium,synthetic_handwritten_gold,Payment
+G2-0034,"meri subscription ko paisa feri kat gaya, band karo",subscription_issue,high,synthetic_handwritten_gold,Payment
+G2-0035,premium plan kasari cancel garne?,subscription_issue,medium,synthetic_handwritten_gold,Payment
+G2-0036,membership ko renew date kahile ho?,subscription_issue,low,synthetic_handwritten_gold,Payment
+G2-0037,free trial ma card halda charge hunxa ki?,subscription_issue,low,synthetic_handwritten_gold,Payment
+G2-0038,"login garna mildaina, 'account locked' vanxa",account_problem,high,synthetic_handwritten_gold,Account
+G2-0039,"mero number change vayo, purano number ma otp aaucha",account_problem,medium,synthetic_handwritten_gold,Account
+G2-0040,account ma naya address thapna sakina,account_problem,low,synthetic_handwritten_gold,Account
+G2-0041,profile photo upload hudaina,account_problem,low,synthetic_handwritten_gold,Account
+G2-0042,"my email is wrong in the account, how do I fix it",account_problem,low,synthetic_handwritten_gold,Account
+G2-0043,"passwrod bhulyo, naya set garna k garne",password_reset,medium,synthetic_handwritten_gold,Account
+G2-0044,reset email aayena spam ma pani chaina,password_reset,medium,synthetic_handwritten_gold,Account
+G2-0045,password reset link click garda 'expired' vanyo,password_reset,medium,synthetic_handwritten_gold,Account
+G2-0046,"cannot log in, forgot my password again",password_reset,medium,synthetic_handwritten_gold,Account
+G2-0047,app open garda sidhai band hunxa,technical_issue,medium,synthetic_handwritten_gold,Technical-Platform
+G2-0048,website ma payment button click hudaina chrome ma,technical_issue,high,synthetic_handwritten_gold,Technical-Platform
+G2-0049,"photos dekhaudaina, sab blank xa",technical_issue,low,synthetic_handwritten_gold,Technical-Platform
+G2-0050,search bar le kei khojdaina,technical_issue,low,synthetic_handwritten_gold,Technical-Platform
+G2-0051,after update the app is very slow and freezes,technical_issue,medium,synthetic_handwritten_gold,Technical-Platform
+G2-0052,"juta ko sole nai chhutyo, 3 din ma",product_complaint,medium,synthetic_handwritten_gold,Product
+G2-0053,"phone ko box khulera aayeko thiyo, charger pani chhaina",product_complaint,high,synthetic_handwritten_gold,Product
+G2-0054,"photo ma ramro dekhiyeko thiyo, asal ma ta kapada ekdam patalo",product_complaint,medium,synthetic_handwritten_gold,Product
+G2-0055,"laptop on nai hudaina, dead on arrival",product_complaint,high,synthetic_handwritten_gold,Product
+G2-0056,mixer ko jar ma crack xa,product_complaint,medium,synthetic_handwritten_gold,Product
+G2-0057,"yo ta mero order gareko jasto xaina, aru nai color",product_complaint,medium,synthetic_handwritten_gold,Product
+G2-0058,discount kati xa Black Friday ma?,pricing_question,low,synthetic_handwritten_gold,Pricing-Promotion
+G2-0059,mobile ko emi ma kati paisa tirnu parcha?,pricing_question,low,synthetic_handwritten_gold,Pricing-Promotion
+G2-0060,yo ko price ghatne chance chha ki?,pricing_question,low,synthetic_handwritten_gold,Pricing-Promotion
+G2-0061,delivery charge Pokhara ko lagi kati ho?,pricing_question,low,synthetic_handwritten_gold,Pricing-Promotion
+G2-0062,"coupon code kaam gardaina, kasari lagaune?",pricing_question,low,synthetic_handwritten_gold,Pricing-Promotion
+G2-0063,44 number ko jutta xa?,general_question,low,synthetic_handwritten_gold,Other
+G2-0064,tapai haru ko store Baneshwor ma ho ki?,general_question,low,synthetic_handwritten_gold,Other
+G2-0065,sunday ma delivery hunxa?,general_question,low,synthetic_handwritten_gold,Other
+G2-0066,bill ma VAT included xa ki?,general_question,low,synthetic_handwritten_gold,Other
+G2-0067,"thanks, saman pugyo ramro chha",general_question,low,synthetic_handwritten_gold,Other
+G2-0068,tapai ko whatsapp number ke ho?,general_question,low,synthetic_handwritten_gold,Other
+G2-0069,size L ra XL ma ke farak ho?,general_question,low,synthetic_handwritten_gold,Other
+G2-0070,mero order ma gift wrap garna milxa?,general_question,low,synthetic_handwritten_gold,Other
+G2-0071,"size milena, return garna milchha?",refund_request,medium,synthetic_handwritten_gold,Return
+G2-0072,return pickup ko lagi kahile aauchan?,refund_request,medium,synthetic_handwritten_gold,Return
+G2-0073,"exchange garnu paryo, ek size thulo chahiyo",product_complaint,medium,synthetic_handwritten_gold,Return
+G2-0074,"fit vayena, farkaidinu paryo",product_complaint,medium,synthetic_handwritten_gold,Return
+G2-0075,how long do I have to return something?,refund_request,low,synthetic_handwritten_gold,Return
+G2-0076,seller le message ko reply nai gardaina,product_complaint,medium,synthetic_handwritten_gold,Seller
+G2-0077,seller le call garda gali garyo,product_complaint,high,synthetic_handwritten_gold,Seller
+G2-0078,yo seller ko dukan trusted ho ki hoina?,general_question,low,synthetic_handwritten_gold,Seller
+G2-0079,"seller le return maannu hunna vandai xa, tapai le help garnus",product_complaint,high,synthetic_handwritten_gold,Seller
+G2-0080,"seller ko bani ramro chhaina, complaint garna paryo",product_complaint,medium,synthetic_handwritten_gold,Seller
+G2-0081,"kasaile mero eSewa bata paisa nikalyo, maile kei gareko chhaina",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0082,"tapai ko company ko nam ma call aayo OTP magyo, diyen ra paisa gayo",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0083,"fake link pathayo, tyo ma card details halera paisa gayo",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0084,"account hack vayo, kasaile order haru gareko dekhiyo",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0085,I see charges on my card that I didn't make,fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0086,"yo ta thagi ho, kasaile mero nam ma loan liyo",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0087,"mero account ko email kasaile badaldiyo, hacker jasto lagxa",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0088,"SMS ma 'prize jityo' vanera link aayo, click gare pachi paisa gayo",fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
+G2-0089,bina meri jaankari ke mere khate se paisa nikal gaya,fraud_alert,critical,synthetic_handwritten_gold,Fraud-Safety
