@@ -65,7 +65,7 @@ def exchange_code(code: str) -> str:
 
 def check_account(channel: str, account_id: str, token: str) -> str:
     """Proves the token can see this account. Returns a human name for it when Meta gives one."""
-    fields = {"whatsapp": "display_phone_number,verified_name", "facebook_page": "id,name", "instagram": "id,username"}[channel]
+    fields = {"whatsapp": "display_phone_number,verified_name", "facebook_page": "id,name", "instagram": "id,name"}[channel]
     data = _call("GET", account_id, token, params={"fields": fields})
     return str(data.get("verified_name") or data.get("name") or data.get("username") or data.get("display_phone_number") or account_id)
 
