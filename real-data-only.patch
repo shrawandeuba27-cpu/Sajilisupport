@@ -1,0 +1,155 @@
+diff --git a/frontend/src/app/IssueExplorer.jsx b/frontend/src/app/IssueExplorer.jsx
+index a57898f..8f19b63 100644
+--- a/frontend/src/app/IssueExplorer.jsx
++++ b/frontend/src/app/IssueExplorer.jsx
+@@ -18,13 +18,16 @@ export default function IssueExplorer() {
+   const [bulk, setBulk] = useState(false);
+ 
+   const tokens = q.toLowerCase().split(/\s+/).filter((t) => t.length >= 3);
+-  const rows = useMemo(() => stats.filter((s) => s.id !== "other").filter((s) => (tab === "all" || s.cat === tab) && (!tokens.length || tokens.some((t) => `${s.name} ${s.cat} ${s.cl.keys.join(" ")} ${s.cl.texts.map((x) => x[0]).join(" ")}`.toLowerCase().includes(t)))).sort((a, b) => b.growth - a.growth), [stats, tab, q]);
++  const rows = useMemo(() => stats.filter((s) => s.id !== "other" && (s.msgs.length || s.prevMsgs.length)).filter((s) => (tab === "all" || s.cat === tab) && (!tokens.length || tokens.some((t) => `${s.name} ${s.cat} ${s.cl.keys.join(" ")} ${s.cl.texts.map((x) => x[0]).join(" ")}`.toLowerCase().includes(t)))).sort((a, b) => b.growth - a.growth), [stats, tab, q]);
+   const selId = params.get("cluster");
+   const sel = rows.find((r) => r.id === selId) || rows[0];
+ 
+   const open = sel ? messages.filter((m) => m.cluster === sel.id && needsReply(m)) : [];
+   const samples = useMemo(() => (sel ? [...new Set(sel.msgs.map((m) => m.text))].slice(0, 3) : []), [sel]);
+-  const trend = sel ? dailyRates(sel, messages, now) : [];
++  const rated = !!sel && sel.exposure > 0; // a per-1,000 rate needs real order numbers
++  // Without them, chart plain message counts: this week day by day against last week's daily average.
++  const trend = !sel ? [] : rated ? dailyRates(sel, messages, now) : dailyRates({ id: sel.id, exposure: 0 }, messages, now).map((d) => ({ ...d, value: d.n }));
++  const baseline = !sel ? 0 : rated ? sel.baseline : Math.round((sel.prevMsgs.length / 7) * 10) / 10;
+   const exp = () => { download(`sajilosupport-${sel.id}.csv`, toCSV(sel.msgs, MSG_COLS)); addAudit("export", "Exported issue CSV", `${sel.name}, ${sel.msgs.length} rows`); };
+ 
+   return (
+@@ -44,28 +47,30 @@ export default function IssueExplorer() {
+             {rows.map((r) => (
+               <li key={r.id}>
+                 <button type="button" className={`cl-item ${sel?.id === r.id ? "sel" : ""}`} onClick={() => setParams({ cluster: r.id })}>
+-                  <span><strong>{r.name}</strong><small>{r.rate.toFixed(1)} / 1,000 {r.unit === "orders" ? "orders" : UNIT_NOUN[r.unit].split(" ")[1] || r.unit}</small></span>
++                  <span><strong>{r.name}</strong><small>{r.exposure > 0 ? `${r.rate.toFixed(1)} / 1,000 ${r.unit === "orders" ? "orders" : UNIT_NOUN[r.unit].split(" ")[1] || r.unit}` : `${r.msgs.length} conversation${r.msgs.length === 1 ? "" : "s"}`}</small></span>
+                   <b className={`chg ${r.growth >= 40 ? (r.severity || "warning") : r.growth < 0 ? "good" : ""}`}>{signed(r.growth)}</b>
+                 </button>
+               </li>
+             ))}
+-            {rows.length === 0 && <li className="muted pad">No cluster matches. Try fewer words.</li>}
++            {rows.length === 0 && <li className="muted pad">{q || tab !== "all" ? "No cluster matches." : "No issues yet. They appear when messages arrive."}</li>}
+           </ul>
+         </Panel>
+ 
+         {sel && (
+           <Panel eyebrow="CLUSTER DETAIL" title={sel.name} right={<Pill kind={sel.growth >= 40 ? "critical" : sel.growth < 0 ? "success" : "neutral"}>{signed(sel.growth)} vs baseline</Pill>}>
+-            <div className="kpi-row n3 tight">
+-              <Kpi label="Conversations" value={fmt(sel.count)} />
++            <div className={`kpi-row tight ${rated ? "n3" : ""}`}>
++              <Kpi label="Conversations · 7 days" value={fmt(sel.totalCount)} />
++              {rated && <>
+               <Kpi label={`Linked ${sel.unit === "orders" ? "orders" : UNIT_NOUN[sel.unit].split(" ")[1] || sel.unit}`} value={fmt(sel.exposure)} />
+               <Kpi label="Rate" value={<>{sel.rate.toFixed(1)}<small>/1,000</small></>} />
++              </>}
+             </div>
+-            <p className="eyebrow">TREND · LAST 14 DAYS VS BASELINE</p>
+-            <TrendChart data={trend} baseline={sel.baseline} label={`${sel.name}, last 14 days against baseline ${sel.baseline.toFixed(1)}`} />
++            <p className="eyebrow">{rated ? "TREND" : "MESSAGES PER DAY"} · LAST 14 DAYS VS BASELINE</p>
++            <TrendChart data={trend} baseline={baseline} unit={rated ? "/ 1,000" : null} label={`${sel.name}, last 14 days against baseline ${baseline.toFixed(1)}`} />
+             <p className="eyebrow">SAMPLE MESSAGES</p>
+             <div className="samples">{samples.map((t) => <p className="sample" key={t}>"{t}"</p>)}</div>
+             <p className="eyebrow">LINKED EVIDENCE</p>
+-            <p className="evidence">{fmt(sel.count)} conversations · {fmt(sel.exposure)} {UNIT_NOUN[sel.unit]} · {segmentLabelFor(sel) !== "No single segment stands out" ? `concentrated in ${segmentLabelFor(sel)}` : "no single segment stands out"} · confidence {sel.confidence.toFixed(2)}</p>
++            <p className="evidence">{fmt(sel.totalCount)} conversation{sel.totalCount === 1 ? "" : "s"} in the last 7 days{rated && <> · {fmt(sel.exposure)} {UNIT_NOUN[sel.unit]} · {segmentLabelFor(sel) !== "No single segment stands out" ? `concentrated in ${segmentLabelFor(sel)}` : "no single segment stands out"}</>}</p>
+             <div className="row act-row">
+               <Link className="btn primary" to={`/app/live-inbox?cluster=${sel.id}`}>Open {open.length} waiting in Live Inbox</Link>
+               {open.length > 0 && <Btn icon="send" onClick={() => setBulk(true)}>Reply to all open</Btn>}
+diff --git a/frontend/src/app/Ops.jsx b/frontend/src/app/Ops.jsx
+index 1e230ba..12a6681 100644
+--- a/frontend/src/app/Ops.jsx
++++ b/frontend/src/app/Ops.jsx
+@@ -21,17 +21,6 @@ const num = (n) => fmt(n);
+ const NO_DATA = "\u2014";
+ const demoTag = (real) => (real ? "" : " (demo)");
+ 
+-const OPS_EXAMPLE = {
+-  hubs: { A: { city: "Kathmandu", pos: [48, 40] }, B: { city: "Pokhara", pos: [30, 38] } },
+-  hubCourier: [["A", "X", 4200], ["A", "Y", 3100], ["B", "X", 2600]],
+-  providers: [["eSewa", 5200], ["Khalti", 3900], ["Cash on delivery", 8800]],
+-  products: [{ sku: "SKU-101", name: "Wireless earbuds", seller: "Shop One", units: 1800, price: 2500 }],
+-  sellers: [{ name: "Shop One", orders: 2400, sla: 35, target: 30 }],
+-  totals: { orders: 9900, events: 17900, units: 1800, sessions: 40000 },
+-  metrics: { avgDeliveryDays: 3.1, deliveryTarget: 3, onTimeRate: 91, paymentFailureRate: 2.4, avgRefundDays: 5, refundTarget: 4, chargebackRate: 0.3, returnRefundDays: { "Size / fit": 4, "Product defect": 6 } },
+-  volumeFloor: 3000,
+-};
+-
+ /** Where the order numbers behind every "per 1,000" rate come from. Real mode only; the demo has its own. */
+ function OpsNumbers() {
+   const { real, can, toast } = useStore();
+@@ -40,11 +29,15 @@ function OpsNumbers() {
+   const [busy, setBusy] = useState(false);
+   const [err, setErr] = useState("");
+   if (!real) return null;
+-  const save = async () => {
++  const save = () => {
+     let body;
+     try { body = JSON.parse(text); } catch { return setErr("That is not valid JSON. Check for a missing comma or quote."); }
++    send(body, "Order numbers saved.");
++  };
++  const clear = () => { if (window.confirm("Remove all saved order numbers? Conversations are not touched.")) send({}, "Order numbers removed."); };
++  const send = async (body, done) => {
+     setBusy(true); setErr("");
+-    try { await api.put("/ops", body); toast("Order numbers saved. Reloading the page."); setTimeout(() => window.location.reload(), 600); }
++    try { await api.put("/ops", body); toast(`${done} Reloading the page.`); setTimeout(() => window.location.reload(), 600); }
+     catch (e) { setErr(e.message || "Could not save."); setBusy(false); }
+   };
+   return (
+@@ -54,10 +47,9 @@ function OpsNumbers() {
+       {!can.manage ? <p className="muted small">Ask a Manager or Admin to add them.</p> : (
+         <>
+           <label className="sr" htmlFor="ops-json">Order numbers as JSON</label>
+-          <textarea id="ops-json" className="code" rows={10} value={text} onChange={(e) => { setText(e.target.value); setErr(""); }} spellCheck={false} placeholder="Paste JSON here, or load the example and change the numbers." />
++          <textarea id="ops-json" className="code" rows={10} value={text} onChange={(e) => { setText(e.target.value); setErr(""); }} spellCheck={false} placeholder="Paste the JSON from your order system here." />
+           {err && <p className="error" role="alert">{err}</p>}
+-          <div className="row"><Btn onClick={() => { setText(JSON.stringify(OPS_EXAMPLE, null, 2)); setErr(""); }}>Load an example</Btn><Btn kind="primary" onClick={save} disabled={busy || !text.trim()}>{busy ? "Saving..." : "Save order numbers"}</Btn></div>
+-          <p className="muted small">The example numbers are made up. Do not save them in a real workspace.</p>
++          <div className="row">{!empty && <Btn onClick={clear} disabled={busy}>Clear saved numbers</Btn>}<Btn kind="primary" onClick={save} disabled={busy || !text.trim()}>{busy ? "Saving..." : "Save order numbers"}</Btn></div>
+         </>
+       )}
+     </details>
+diff --git a/frontend/src/components/charts.jsx b/frontend/src/components/charts.jsx
+index 046a43d..61c67e4 100644
+--- a/frontend/src/components/charts.jsx
++++ b/frontend/src/components/charts.jsx
+@@ -28,7 +28,7 @@ export function TrendChart({ data, baseline, unit = "/ 1,000", height = 200, lab
+         <text className="c-val" x={x(last)} y={y(data[last].value) - 8} textAnchor="end">{data[last].value}</text>
+         {hover !== null && <g><line className="c-hover" x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} /><circle className="c-dot" cx={x(hover)} cy={y(data[hover].value)} r="5" /></g>}
+       </svg>
+-      <p className="chart-read" aria-live="polite">{hover !== null ? <><strong>{data[hover].value}</strong> {unit} on {data[hover].label} · {data[hover].n} conversations</> : "Hover or use arrow keys to read a day"}</p>
++      <p className="chart-read" aria-live="polite">{hover !== null ? unit ? <><strong>{data[hover].value}</strong> {unit} on {data[hover].label} · {data[hover].n} conversations</> : <><strong>{data[hover].n}</strong> conversations on {data[hover].label}</> : "Hover or use arrow keys to read a day"}</p>
+     </div>
+   );
+ }
+diff --git a/frontend/src/lib/analytics.js b/frontend/src/lib/analytics.js
+index 36d82ac..da11a67 100644
+--- a/frontend/src/lib/analytics.js
++++ b/frontend/src/lib/analytics.js
+@@ -77,7 +77,7 @@ export function clusterStats(messages, now) {
+     let count = c.length, pcount = p.length, exposure = TOTALS[cl.unit], seg = null;
+     if (cl.headline) {
+       const top = topBy(c, cl.headline);
+-      if (top) { seg = { dim: cl.headline, key: top.key }; count = top.count; pcount = p.filter((m) => segKey(m, cl.headline) === top.key).length; exposure = EXPO[cl.headline][top.key]; }
++      if (top) { seg = { dim: cl.headline, key: top.key }; count = top.count; pcount = p.filter((m) => segKey(m, cl.headline) === top.key).length; exposure = EXPO[cl.headline][top.key] || 0; }
+     }
+     const rate = per1000(count, exposure), baseline = per1000(pcount, exposure), growth = pctChange(count, pcount);
+     const urgency = CATEGORY[cl.cat].urgency;
+diff --git a/frontend/src/styles.css b/frontend/src/styles.css
+index 6e15535..918a72c 100644
+--- a/frontend/src/styles.css
++++ b/frontend/src/styles.css
+@@ -78,6 +78,10 @@ hr { border: 0; border-top: 1px solid var(--border-soft); margin: 16px 0; }
+ .row-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 0; } .row-2.even { grid-template-columns: 1fr 1fr; } .row-2 > .panel { margin-bottom: 16px; }
+ .split { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 16px; align-items: start; } .split.rc { grid-template-columns: 1fr 320px; }
+ .cluster-list { position: sticky; top: 76px; }
++.cluster-list ul { list-style: none; margin: 0; padding: 0; }
++.cl-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--border); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
++.cl-item span { display: grid; gap: 2px; } .cl-item small { opacity: .7; }
++.cl-item:hover, .cl-item.sel { background: color-mix(in srgb, currentColor 7%, transparent); }
+ 
+ /* shell */
+ .figma-frame { display: flex; min-height: 100vh; }
