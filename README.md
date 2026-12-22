@@ -17,7 +17,7 @@ SajiloSupport is a smart inbox for customer support teams. It reads customer mes
 5. [Who is it for, and who can do what](#5-who-is-it-for-and-who-can-do-what)
 6. [Try it in 2 minutes (demo mode)](#6-try-it-in-2-minutes-demo-mode)
 7. [Run the full version on your computer](#7-run-the-full-version-on-your-computer)
-8. [Connecting WhatsApp, Facebook and Instagram](#8-connecting-whatsapp-facebook-and-instagram)
+8. [Connecting WhatsApp, Facebook Messenger, Instagram and TikTok](#8-connecting-whatsapp-facebook-messenger-and-instagram)
 9. [Teaching the AI (training the model)](#9-teaching-the-ai-training-the-model)
 10. [Technology used](#10-technology-used)
 11. [Project folder map](#11-project-folder-map)
@@ -251,28 +251,222 @@ python -m scripts.dev_auth_server
 
 Then set `VITE_DEV_AUTH_URL=http://127.0.0.1:54330` in `frontend/.env.local`, and start the backend with `SUPABASE_URL=http://127.0.0.1:54330`. Any password works. It needs a local Postgres database and is **never** for real use.
 
-## 8. Connecting WhatsApp, Facebook and Instagram
+## 8. Connecting WhatsApp, Facebook Messenger and Instagram
 
-Admins connect channels from **Settings → Sources**: paste an access token, and messages start flowing in. Replies you type in the inbox are sent back through the same platform.
+An **Admin** connects messaging channels from **Settings → Sources**. You need the correct account ID and an access token that belongs to that account. The ID and token are different values; do not paste a token into an ID field.
 
-Larger companies can use the **Enterprise API** (Settings → Enterprise API). It creates a partner connection with an API key and a signing secret (shown once), supports signed requests and signed callbacks, and can send a test message.
+> **Important:** Meta changes its dashboard labels from time to time. The steps below describe the usual Meta setup flow. Your app may need Meta permissions, App Review or business verification before it can receive messages from real customers. The project documentation says live connections still need testing against the real Meta services.
 
-Before connecting, set these in `backend/.env`:
+### 8.1 What you need before connecting
 
-| Setting | Purpose |
+- A SajiloSupport account with the **Admin** role.
+- Access to the Meta Business Portfolio that owns the business assets.
+- A Meta for Developers account: <https://developers.facebook.com/>.
+- A Meta app configured for the channel(s) you want to connect.
+- For Messenger: a Facebook Page.
+- For Instagram: an Instagram **Professional** account (Business or Creator) linked to a Facebook Page.
+- For WhatsApp: a WhatsApp Business Account (WABA) and a registered business phone number.
+
+### 8.2 Understand the IDs and tokens
+
+| Value | What it identifies or authorizes |
 |---|---|
-| `SECRET_KEY` | Encrypts stored tokens. **Back it up!** If you lose it, every connection must be set up again. |
-| `PUBLIC_BASE_URL` | The public https address of your API |
-| `META_APP_ID`, `META_APP_SECRET` | From your Meta developer app |
-| `META_VERIFY_TOKEN` | Any long random text you invent; put the same text in the Meta dashboard |
+| **Meta App ID** | The integration app registered in Meta for Developers |
+| **Meta App Secret** | Proves the identity of the Meta app; keep it private |
+| **Facebook Page ID** | Your Facebook business Page |
+| **Page Access Token** | Authorizes API actions for that Facebook Page |
+| **Instagram Professional Account ID** | Your linked Instagram Business or Creator account |
+| **WhatsApp Business Account ID (WABA ID)** | Your WhatsApp Business Account |
+| **WhatsApp Phone Number ID** | The specific phone number connected to the WhatsApp Cloud API |
+| **Access Token** | Authorizes API requests for the relevant Meta asset |
+| **Webhook Verify Token** | A random text value you create yourself; Meta does not issue it |
 
-Generate a `SECRET_KEY` with:
+A Page Access Token is generally used for the Facebook Page and its linked Instagram messaging connection. WhatsApp uses a WhatsApp-authorized access token together with the WABA ID and Phone Number ID.
+
+### 8.3 Create or open the Meta app
+
+This is normally configured once by the team operating the SajiloSupport integration.
+
+1. Open <https://developers.facebook.com/> and sign in.
+2. Open **My Apps** and select the app configured for SajiloSupport. If you are setting up a new integration, create an app and add the relevant products.
+3. Configure the products required by your channels:
+   - **Messenger** for Facebook Page messages.
+   - **Instagram API / Instagram Messaging** for Instagram messages.
+   - **WhatsApp** for WhatsApp Cloud API.
+4. In **App Settings → Basic**, locate the **App ID** and **App Secret**.
+5. Keep the App Secret private. It belongs on the backend only; never put it in frontend code or a public GitHub repository.
+
+The backend environment also needs the following integration settings:
+
+| Backend setting | What to enter |
+|---|---|
+| `META_APP_ID` | The Meta app's App ID |
+| `META_APP_SECRET` | The Meta app's App Secret |
+| `META_VERIFY_TOKEN` | A long random string that you create |
+| `PUBLIC_BASE_URL` | The public HTTPS base URL of your SajiloSupport API |
+| `SECRET_KEY` | A Fernet key used to encrypt saved channel tokens |
+
+Generate `SECRET_KEY` from the backend environment:
 
 ```bash
 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-Full details: `backend/docs/CHANNELS.md`.
+Save this key securely and back it up. **Do not generate a new key on every deployment.** Losing or changing it can make previously saved channel tokens unreadable.
+
+Create a random value for `META_VERIFY_TOKEN` using a password manager or secure random generator. Enter the exact same value in the backend environment and the Meta webhook configuration. Restart/redeploy the backend after changing environment variables.
+
+### 8.4 Get the Facebook Page ID and Page Access Token
+
+You need these for Facebook Messenger. You will also use the Page Access Token when connecting an Instagram account linked to that Page.
+
+1. Open <https://business.facebook.com/> and select the correct business portfolio.
+2. Confirm that your Facebook account has permission to manage the Page and its messages.
+3. Open the Meta Graph API Explorer: <https://developers.facebook.com/tools/explorer/>.
+4. Select the Meta app configured for SajiloSupport.
+5. Generate a User Access Token and request the Page permissions required by your Meta app. Depending on the integration and Meta's current permission model, these commonly include `pages_show_list`, `pages_read_engagement`, `pages_manage_metadata` and `pages_messaging`.
+6. In Graph API Explorer, request:
+
+```http
+GET /me/accounts?fields=id,name,access_token,tasks
+```
+
+7. Find the correct Facebook Page in the response:
+   - `id` is the **Facebook Page ID**.
+   - `access_token` is the **Page Access Token**.
+
+The User Access Token used to make the request is not the same as the Page Access Token. For production, configure an appropriately authorized long-lived or System User token through Meta Business Settings. Temporary testing tokens can expire.
+
+### 8.5 Get the Instagram Professional Account ID
+
+Instagram messaging requires an Instagram Professional account linked to a Facebook Page.
+
+1. Switch the Instagram account to **Professional** (Business or Creator), if it is not already.
+2. In Meta Business Suite or the Facebook Page settings, connect the Instagram account to the correct Facebook Page.
+3. Confirm that your Facebook account has the required Page permissions.
+4. In Graph API Explorer, use the Page Access Token and request:
+
+```http
+GET /me/accounts?fields=id,name,access_token,instagram_business_account
+```
+
+5. Find the correct Page. In its result:
+   - The Page-level `id` is the **Facebook Page ID**.
+   - `instagram_business_account.id` is the **Instagram Professional Account ID**.
+   - The Page-level `access_token` is the **Page Access Token**.
+
+Use the Instagram Professional Account ID as the Instagram account identifier in SajiloSupport and the Page Access Token when the connection asks for the token.
+
+Depending on your Meta app and account setup, Instagram permissions may include `instagram_basic`, `instagram_manage_messages` and `pages_manage_metadata`. Meta may require App Review, Advanced Access or business verification before your app can message or receive messages from people outside its tester/developer roles. Check the permissions and access level displayed in your Meta app dashboard.
+
+### 8.6 Get the WhatsApp Business Account ID and Phone Number ID
+
+WhatsApp uses two separate IDs:
+
+- **WABA ID:** identifies the WhatsApp Business Account.
+- **Phone Number ID:** identifies the specific business phone number connected to the Cloud API.
+
+To find them:
+
+1. Open the SajiloSupport Meta app in Meta for Developers.
+2. Add or open the **WhatsApp** product and follow its setup flow.
+3. Select the correct Meta Business Portfolio, WhatsApp Business Account and business phone number. Complete the verification steps requested by Meta.
+4. To find the **WABA ID**, open Meta Business Settings: <https://business.facebook.com/settings/>. Go to **Accounts → WhatsApp Accounts**, select the correct account and copy its ID.
+5. To find the **Phone Number ID**, open the WhatsApp product's **API Setup** or **Getting Started** panel. Meta displays it beside the selected phone number.
+
+You can also retrieve the phone numbers attached to a WABA using the Graph API:
+
+```http
+GET /{WABA_ID}/phone_numbers
+```
+
+Use a token with the required WhatsApp permissions. The response contains the Phone Number ID for each registered number.
+
+For an initial test, Meta's WhatsApp **API Setup / Getting Started** panel may provide a temporary access token. For production, create or select a **System User** in Meta Business Settings, assign the required WhatsApp assets, and generate a token for the SajiloSupport Meta app. Common WhatsApp permissions include `whatsapp_business_management` and `whatsapp_business_messaging`.
+
+Keep the WABA ID, Phone Number ID and access token recorded separately. Do not put the WABA ID into a field asking for the Phone Number ID.
+
+### 8.7 Configure Meta webhooks
+
+Webhooks let Meta send incoming customer messages to your SajiloSupport backend. The backend must be publicly reachable over HTTPS.
+
+Use the callback URL for the channel you are configuring. The route paths in this project are:
+
+| Channel | Callback path |
+|---|---|
+| WhatsApp | `/channels/whatsapp/webhook` |
+| Facebook Messenger | `/channels/messenger/webhook` |
+| Instagram | `/channels/instagram/webhook` |
+
+The full callback URL is your `PUBLIC_BASE_URL` followed by the relevant path. For example, if your API base URL is `https://your-api.example.com`, the WhatsApp callback is `https://your-api.example.com/channels/whatsapp/webhook`.
+
+1. In Meta for Developers, open the relevant product's **Webhooks** or **Configuration** section.
+2. Enter the full callback URL.
+3. Enter the exact `META_VERIFY_TOKEN` configured on your backend.
+4. Select **Verify and Save**.
+5. Subscribe to the message events required by that product:
+   - WhatsApp: `messages`.
+   - Messenger: messaging events.
+   - Instagram: messaging events.
+6. For WhatsApp, ensure the Meta app is subscribed to the relevant WABA so events for its phone numbers are delivered to the webhook.
+7. Send a real test message and check the SajiloSupport inbox and backend logs.
+
+Successful webhook verification only confirms the verification handshake. It does not by itself prove that account permissions, message subscriptions or production access are correct.
+
+### 8.8 Connect the channel in SajiloSupport
+
+Once the Meta app, account permissions and webhook are configured:
+
+1. Sign in to SajiloSupport using an Admin account.
+2. Open **Settings → Sources**.
+3. Choose the channel you want to connect.
+4. Enter the account name, the correct account ID and the access token for that asset.
+5. For WhatsApp, use the Phone Number ID as the phone-number account identifier and provide the WABA ID wherever the connection form requests it.
+6. Save/connect the source.
+7. Check that the source status shows **Connected**.
+8. Send a test message from a separate customer account and confirm that it appears in the correct SajiloSupport workspace.
+
+Use this mapping as a guide:
+
+| SajiloSupport channel | Account ID | Token |
+|---|---|---|
+| Facebook Messenger | Facebook Page ID | Page Access Token |
+| Instagram | Instagram Professional Account ID | Page Access Token for its linked Page |
+| WhatsApp | WhatsApp Phone Number ID; provide WABA ID separately if requested | WhatsApp-authorized access token |
+
+The current Settings form is authoritative for the exact fields it requests. Do not guess a field or substitute one ID type for another.
+
+### 8.9 TikTok connection status
+
+TikTok is **not currently a verified, ready-to-use customer direct-message integration in this project**. The project documentation marks the TikTok webhook as provisional and says it has not been tested against TikTok's real servers.
+
+Creating a TikTok Developer app and obtaining a Client Key, Client Secret or OAuth access token does not automatically provide access to TikTok inbox/direct messages.
+
+If you want to investigate a future TikTok integration:
+
+1. Open <https://developers.tiktok.com/> and register a developer app.
+2. Review the products and scopes currently available to that app.
+3. Confirm that the specific messaging API/event you need is available to your approved app.
+4. Complete any required review and approval.
+5. Implement and test the integration with real TikTok events before enabling it in production.
+
+TikTok OAuth tokens and user identifiers are not interchangeable with Meta Page tokens, WhatsApp tokens, Page IDs or Instagram IDs.
+
+Official TikTok references:
+- <https://developers.tiktok.com/>
+- <https://developers.tiktok.com/doc/webhooks-overview>
+
+### 8.10 Security rules
+
+- Never paste access tokens, App Secrets, database passwords or `SECRET_KEY` into GitHub, screenshots, public documents or support chats.
+- Never put Meta App Secrets or access tokens in frontend environment variables beginning with `VITE_`; frontend variables are exposed to the browser.
+- Keep secrets in the backend environment (for example, Render Environment settings) or a secure secrets manager.
+- Keep `SECRET_KEY` stable and backed up because SajiloSupport uses it to encrypt stored channel tokens.
+- Give each integration only the permissions it needs.
+- If a token or secret is exposed, revoke or rotate it in the provider dashboard and update the backend configuration.
+- Test with a separate test Page, Instagram account or phone number before connecting a real customer's production channel.
+
+For the project's lower-level implementation details, see `backend/docs/CHANNELS.md`.
 
 ## 9. Teaching the AI (training the model)
 
