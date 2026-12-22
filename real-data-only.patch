@@ -1,3 +1,160 @@
+diff --git a/backend/app/services/defaults.py b/backend/app/services/defaults.py
+index fdac4a8..e59545f 100644
+--- a/backend/app/services/defaults.py
++++ b/backend/app/services/defaults.py
+@@ -7,6 +7,8 @@ Reply templates use {first} for the customer's first name.
+ 
+ import copy
+ 
++HOLDING_REPLY = 'Namaste {first}! We got your message and we are checking it. We will reply here soon.'
++
+ DEFAULT_TAXONOMY = [{'name': 'Fraud-Safety', 'urgency': 'Critical', 'team': 'Trust & Safety', 'locked': True},
+  {'name': 'Delivery', 'urgency': 'High', 'team': 'Operations', 'locked': False},
+  {'name': 'Payment', 'urgency': 'High', 'team': 'Payments', 'locked': False},
+@@ -49,8 +51,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'headline': None,
+   'hypothesis': 'Dispatch handoff delay at Hub {hub}. Review the {window} handoff process with Courier '
+                 '{courier}.',
+-  'reply_template': 'Namaste {first}! Maaf garnuhos delay ko lagi. Your package is out for final delivery '
+-                    'and should reach you today by 6 PM. We will waive the delivery fee for the delay.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['late', 'din', 'aayena', 'delivery', 'pugena', 'deliver', 'pugyo', 'आएन']},
+  {'id': 'refund-status',
+   'name': 'Refund status after provider change',
+@@ -59,9 +60,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'headline': None,
+   'hypothesis': 'Refund status not syncing after the {provider} provider change. Verify the callback and '
+                 'status mapping.',
+-  'reply_template': 'Namaste {first}, hami tapai ko refund check gardai chau. Your refund is approved and '
+-                    'should reach your wallet within 2 working days. We will message you once it is paid '
+-                    'out.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['refund', 'wallet', 'farkena', 'रिफन्ड']},
+  {'id': 'product-defect',
+   'name': 'Repeated product-defect pattern',
+@@ -70,8 +69,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'headline': 'sku',
+   'hypothesis': 'Possible defective batch of {product} from {seller}. Review the supplier batch and consider '
+                 'pausing new stock.',
+-  'reply_template': 'Namaste {first}, we are sorry the item arrived faulty. We will send a free replacement '
+-                    'and arrange pickup of the faulty one. Please share one photo of the problem.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['crack',
+                'broken',
+                'phutechha',
+@@ -87,8 +85,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'orders',
+   'headline': None,
+   'hypothesis': 'Pick-and-pack mix-up. Review the barcode scan step at Hub {hub}.',
+-  'reply_template': 'Namaste {first}, maaf garnuhos. We will send the correct item and collect the wrong one '
+-                    'at no cost. Can you confirm your delivery address?',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['wrong', 'galat', 'different', 'arko saman']},
+  {'id': 'password-reset',
+   'name': 'Password reset not received',
+@@ -96,8 +93,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'sessions',
+   'headline': None,
+   'hypothesis': 'Reset email or SMS deliverability. Check delivery logs with the message provider.',
+-  'reply_template': 'Namaste {first}, we have sent a new reset link to your email. If it does not arrive in '
+-                    '5 minutes, check spam or reply here and we will reset it for you.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['password', 'reset', 'otp', 'login']},
+  {'id': 'promo-rejected',
+   'name': 'Promo code rejected at checkout',
+@@ -105,8 +101,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'sessions',
+   'headline': None,
+   'hypothesis': 'Coupon rules conflict at checkout. Review stacking and expiry rules.',
+-  'reply_template': 'Namaste {first}, thank you for letting us know. The code works on orders above Rs. '
+-                    '1,500. Reply with your cart total and we will apply the discount for you.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['promo', 'coupon', 'discount', 'code', 'offer']},
+  {'id': 'paid-no-order',
+   'name': 'Paid but order not created',
+@@ -114,8 +109,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'events',
+   'headline': None,
+   'hypothesis': 'Payment callback timeout. Reconcile {provider} receipts with orders.',
+-  'reply_template': 'Namaste {first}, hami tapai ko payment check gardai chau. If money was deducted, we '
+-                    'will confirm your order or refund it within 24 hours.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['payment', 'katyo', 'deducted', 'confirm bhayena', 'kat gayo']},
+  {'id': 'seller-slow',
+   'name': 'Seller not responding',
+@@ -123,8 +117,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'orders',
+   'headline': None,
+   'hypothesis': 'Seller response capacity. Review {seller} staffing against the response SLA.',
+-  'reply_template': 'Namaste {first}, maaf garnuhos. We have asked the seller to reply today and we will '
+-                    'follow up with you by this evening.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['seller', 'reply', 'uthaudaina', 'sodhna']},
+  {'id': 'size-fit-return',
+   'name': 'Size or fit return request',
+@@ -132,8 +125,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'orders',
+   'headline': None,
+   'hypothesis': 'Size guidance missing or inaccurate. Review size charts for {product}.',
+-  'reply_template': 'Namaste {first}, you can exchange it for another size within 7 days. We will arrange a '
+-                    'free pickup. Which size would you like?',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['size', 'fit', 'return', 'exchange', 'tight', 'small']},
+  {'id': 'cancel-request',
+   'name': 'Cancellation not honored',
+@@ -141,8 +133,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'orders',
+   'headline': None,
+   'hypothesis': 'Cancellation window unclear after dispatch. Review the post-dispatch cancel policy.',
+-  'reply_template': 'Namaste {first}, your order is cancelled and the refund will reach you within 3 to 5 '
+-                    'working days.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['cancel', 'cancellation']},
+  {'id': 'checkout-error',
+   'name': 'Checkout errors',
+@@ -150,8 +141,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'sessions',
+   'headline': None,
+   'hypothesis': 'Checkout errors on {channel}. Check recent releases and error logs.',
+-  'reply_template': 'Namaste {first}, thank you for the report. Please try again in a private window. We are '
+-                    'checking the checkout and will confirm once it is fixed.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['checkout', 'error', 'crash', 'not loading', 'load hudaina']},
+  {'id': 'suspicious-withdrawal',
+   'name': 'Suspicious account activity',
+@@ -159,8 +149,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'sessions',
+   'headline': None,
+   'hypothesis': 'Possible account takeover. Require step-up verification and escalate to Trust & Safety.',
+-  'reply_template': 'Namaste {first}, we have locked your wallet to keep it safe and our safety team will '
+-                    'call you within 15 minutes. Please do not share any OTP with anyone.',
++  'reply_template': HOLDING_REPLY,
+   'keywords': ['nikalya', 'withdraw', 'withdrawal', 'hack', 'scam', 'unauthorized', 'kasaile', 'bina meri']},
+  {'id': 'other',
+   'name': 'General questions and feedback',
+@@ -168,8 +157,7 @@ DEFAULT_CLUSTERS = [{'id': 'late-window',
+   'unit': 'sessions',
+   'headline': None,
+   'hypothesis': 'No pattern. These are general questions.',
+-  'reply_template': 'Namaste {first}! Thank you for writing to us. Our store is open 9 AM to 6 PM, Sunday to '
+-                    'Friday. Is there anything else we can help with?',
++  'reply_template': HOLDING_REPLY,
+   'keywords': []}]
+ 
+ # Nothing is known about orders until your order system sends it (PUT /ops).
+diff --git a/frontend/src/app/Alerts.jsx b/frontend/src/app/Alerts.jsx
+index 0b8e363..9acde96 100644
+--- a/frontend/src/app/Alerts.jsx
++++ b/frontend/src/app/Alerts.jsx
+@@ -38,7 +38,7 @@ export default function Alerts() {
+             {openSignals.map((s) => (
+               <article className="card alert" key={s.id}>
+                 <div className="al-top"><span className="al-title"><Pill kind={s.severity === "critical" ? "critical" : "warning"}>{s.severity === "critical" ? "Critical" : "Warning"}</Pill><h3>{s.name}</h3></span><b className={`chg ${s.severity}`}>{signed(s.growth)}</b></div>
+-                <p className="al-line">Current: <b>{fmtRate(s.rate)} {UNIT_NOUN[s.unit].split(" ")[1] || s.unit}</b> · Baseline: {s.baseline.toFixed(1)} / 1,000 · Segment: {segmentLabelFor(s)}</p>
++                <p className="al-line">{s.exposure > 0 ? <>Current: <b>{fmtRate(s.rate)} {UNIT_NOUN[s.unit].split(" ")[1] || s.unit}</b> · Baseline: {s.baseline.toFixed(1)} / 1,000 · Segment: {segmentLabelFor(s)}</> : <>{fmt(s.count)} conversations this week, {fmt(s.prevCount)} the week before</>}</p>
+                 <div className="al-foot">
+                   <span className="al-meta">Owner: <b>{st(s.id).owner || "Unassigned"}</b> · Status: <span className={`st st-${st(s.id).status === "Open" ? "open" : "inv"}`}><span className="pdot" />{st(s.id).status}</span></span>
+                   <span className="row">
 diff --git a/frontend/src/app/IssueExplorer.jsx b/frontend/src/app/IssueExplorer.jsx
 index a57898f..8f19b63 100644
 --- a/frontend/src/app/IssueExplorer.jsx
@@ -60,7 +217,7 @@ index a57898f..8f19b63 100644
                <Link className="btn primary" to={`/app/live-inbox?cluster=${sel.id}`}>Open {open.length} waiting in Live Inbox</Link>
                {open.length > 0 && <Btn icon="send" onClick={() => setBulk(true)}>Reply to all open</Btn>}
 diff --git a/frontend/src/app/Ops.jsx b/frontend/src/app/Ops.jsx
-index 1e230ba..12a6681 100644
+index 1e230ba..d7d413e 100644
 --- a/frontend/src/app/Ops.jsx
 +++ b/frontend/src/app/Ops.jsx
 @@ -21,17 +21,6 @@ const num = (n) => fmt(n);
@@ -112,6 +269,111 @@ index 1e230ba..12a6681 100644
          </>
        )}
      </details>
+@@ -92,7 +84,7 @@ export function Delivery() {
+       <PageHeader title="Delivery" meta="Hub, courier and dispatch performance · Last 7 days"><Btn icon="download" onClick={() => download("sajilosupport-delivery.csv", toCSV(rows, [["hub_courier", (r) => r.label], ["delivered_orders", (r) => r.exposure], ["late_complaints", (r) => r.count], ["rate_per_1000", (r) => r.rate.toFixed(1)], ["baseline", (r) => r.baseline.toFixed(1)], ["change_pct", (r) => r.growth], ["status", (r) => r.status.label]]))}>Export CSV</Btn></PageHeader>
+       <div className="kpi-row">
+         <Kpi label="Avg. delivery time" icon="clock" tone="info" value={ops ? `${OPS_DEMO.avgDeliveryDays} days` : NO_DATA} sub={`vs ${OPS_DEMO.deliveryTarget} target · from order events${demoTag(real)}`} />
+-        <Kpi label="Late complaints" icon="alert" tone="critical" value={late ? fmtRate(late.rate) : NO_DATA} sub={late ? `orders · ${signed(late.growth)} vs baseline` : "no data yet"} />
++        <Kpi label="Late complaints" icon="alert" tone="critical" value={ops && late ? fmtRate(late.rate) : NO_DATA} sub={ops && late ? `orders · ${signed(late.growth)} vs baseline` : "needs order numbers"} />
+         <Kpi label="On-time rate" icon="check" tone="success" value={ops ? `${OPS_DEMO.onTimeRate}%` : NO_DATA} sub={`of ${fmt(TOTALS.orders)} delivered orders${demoTag(real)}`} />
+         <Kpi label="Open delivery issues" icon="inbox" tone="warning" value={open.length} sub={`${open.filter((m) => !m.owner).length} unassigned`} />
+       </div>
+@@ -122,7 +114,7 @@ export function Payments() {
+       <PageHeader title="Payments" meta="Provider health and refund flow · Last 7 days"><Btn icon="download" onClick={() => download("sajilosupport-payments.csv", toCSV(rows, [["provider", (r) => r.label], ["payment_events", (r) => r.exposure], ["refund_questions", (r) => r.count], ["rate_per_1000", (r) => r.rate.toFixed(1)], ["change_pct", (r) => r.growth], ["status", (r) => r.status.label]]))}>Export CSV</Btn></PageHeader>
+       <div className="kpi-row">
+         <Kpi label="Payment failure rate" icon="card" tone="info" value={ops ? `${OPS_DEMO.paymentFailureRate}%` : NO_DATA} sub={`of ${fmt(TOTALS.events)} payment events${demoTag(real)}`} />
+-        <Kpi label="Refund-status questions" icon="alert" tone="critical" value={rs ? fmtRate(rs.rate) : NO_DATA} sub={rs ? `events · ${signed(rs.growth)} vs baseline` : "no data yet"} />
++        <Kpi label="Refund-status questions" icon="alert" tone="critical" value={ops && rs ? fmtRate(rs.rate) : NO_DATA} sub={ops && rs ? `events · ${signed(rs.growth)} vs baseline` : "needs order numbers"} />
+         <Kpi label="Avg. refund time" icon="clock" tone="warning" value={ops ? `${OPS_DEMO.avgRefundDays} days` : NO_DATA} sub={`vs ${Number(OPS_DEMO.refundTarget).toFixed(1)} target${demoTag(real)}`} />
+         <Kpi label="Chargeback rate" icon="shield" tone="success" value={ops ? `${OPS_DEMO.chargebackRate}%` : NO_DATA} sub={real ? "from your order system" : "stable · -2% vs baseline (demo)"} />
+       </div>
+@@ -149,7 +141,7 @@ export function Returns() {
+     <>
+       <PageHeader title="Returns & Refunds" crumb="Returns & Refunds" meta="Return reasons and refund turnaround · Last 7 days"><Btn icon="download" onClick={() => download("sajilosupport-returns.csv", toCSV(reasons, [["reason", (r) => r.reason], ["returns", (r) => r.count], ["share_pct", (r) => r.share], ["avg_refund_days", (r) => r.days]]))}>Export CSV</Btn></PageHeader>
+       <div className="kpi-row">
+-        <Kpi label="Return rate" icon="undo" tone="info" value={fmtRate(rate)} sub={`orders · ${signed(Math.round(((rate - base) / (base || 1)) * 100))} vs baseline`} />
++        <Kpi label="Return rate" icon="undo" tone="info" value={TOTALS.orders ? fmtRate(rate) : NO_DATA} sub={TOTALS.orders ? `orders · ${signed(Math.round(((rate - base) / (base || 1)) * 100))} vs baseline` : "needs order numbers"} />
+         <Kpi label="Avg. refund turnaround" icon="clock" tone="warning" value={hasOps() ? `${OPS_DEMO.avgRefundDays} days` : NO_DATA} sub={`from approval to payout${demoTag(real)}`} />
+         <Kpi label="Top reason" icon="alert" tone="critical" value={reasons[0].count ? reasons[0].reason : NO_DATA} sub={reasons[0].count ? `${reasons[0].share}% of returns` : "no reasons recorded"} />
+         <Kpi label="Open return cases" icon="inbox" tone="success" value={open.length} sub={`${open.filter((m) => m.status === "Pending").length} awaiting pickup`} />
+diff --git a/frontend/src/app/Overview.jsx b/frontend/src/app/Overview.jsx
+index 81c2fcd..f169df4 100644
+--- a/frontend/src/app/Overview.jsx
++++ b/frontend/src/app/Overview.jsx
+@@ -96,7 +96,7 @@ export default function Overview() {
+               <li key={s.id}>
+                 <Link to={`/app/root-causes?cluster=${s.id}`} className="signal">
+                   <span className={`sig-icon t-${s.severity === "critical" ? "critical" : "warning"}`}><Icon name={ICON[s.cat] || "alert"} size={18} /></span>
+-                  <span className="sig-body"><strong>{SIGNAL_TITLE[s.id] || `${s.name} increased`}</strong><small>{fmtRate(s.rate)} {s.unit === "orders" ? "delivered orders" : UNIT_NOUN[s.unit] || s.unit} vs {s.baseline.toFixed(1)} baseline · {segmentLabelFor(s)}</small></span>
++                  <span className="sig-body"><strong>{SIGNAL_TITLE[s.id] || `${s.name} increased`}</strong><small>{s.exposure > 0 ? <>{fmtRate(s.rate)} {UNIT_NOUN[s.unit] || s.unit} vs {s.baseline.toFixed(1)} baseline · {segmentLabelFor(s)}</> : `${s.count} conversations this week, ${s.prevCount} the week before`}</small></span>
+                   <span className={`sig-delta ${s.severity}`}>{signed(s.growth)}</span>
+                 </Link>
+               </li>
+@@ -104,8 +104,10 @@ export default function Overview() {
+           </ul>
+         </Panel>
+         <Panel eyebrow="LAST 7 DAYS" title="Issue distribution">
++          {real && !hasOps() ? <p className="muted">Rates appear after you add your order numbers.</p> : <>
+           <HBars rows={d.dist} />
+           <p className="note">Each row uses its own denominator and a 7-day window. Rates are not comparable across rows without it.</p>
++          </>}
+         </Panel>
+       </div>
+ 
+@@ -116,10 +118,12 @@ export default function Overview() {
+               <div className="ins-top"><span className={`sig-icon t-${s.severity === "critical" ? "critical" : "warning"}`}><Icon name={ICON[s.cat] || "alert"} size={18} /></span><span className={`sig-delta ${s.severity}`}>{"\u2197"} {signed(s.growth)}</span></div>
+               <p className="ins-cat">{s.cat.toUpperCase()}</p>
+               <h3>{s.name}</h3>
++              {s.exposure > 0 ? <>
+               <p className="ins-rate"><strong>{s.rate.toFixed(1)}</strong> / 1,000 {s.unit === "orders" ? "delivered orders" : UNIT_NOUN[s.unit] || s.unit}</p>
+               <p className="ins-sub">{fmt(s.count)} complaint conversations · {fmt(s.exposure)} {UNIT_NOUN[s.unit] || s.unit} · baseline {s.baseline.toFixed(1)}</p>
++              </> : <p className="ins-sub">{fmt(s.count)} complaint conversations this week, {fmt(s.prevCount)} the week before</p>}
+               <p className="ins-seg"><Icon name="pin" size={13} /> {segmentLabelFor(s)}</p>
+-              <div className="ins-foot"><span className="mono">Confidence {s.confidence.toFixed(2)} · {mins < 1 ? "just now" : `${mins} min ago`}</span><Link to={`/app/issue-explorer?cluster=${s.id}`} className="link">View evidence {"\u2192"}</Link></div>
++              <div className="ins-foot"><span className="mono">Updated {mins < 1 ? "just now" : `${mins} min ago`}</span><Link to={`/app/issue-explorer?cluster=${s.id}`} className="link">View evidence {"\u2192"}</Link></div>
+             </article>
+           ))}
+         </div>
+@@ -130,7 +134,7 @@ export default function Overview() {
+           cols={[
+             { h: "SEVERITY", c: (s) => <Pill kind={s.severity === "critical" ? "critical" : "warning"}>{s.severity === "critical" ? "Critical" : "Warning"}</Pill> },
+             { h: "ISSUE", c: (s) => <Link className="row-link" to={`/app/root-causes?cluster=${s.id}`}>{s.name}</Link> },
+-            { h: "METRIC", c: (s) => <span className="mono-cell">{s.rate.toFixed(1)} / 1,000<small>{fmt(s.exposure)} {(UNIT_NOUN[s.unit] || s.unit).split(" ")[1] || UNIT_NOUN[s.unit] || s.unit}</small></span> },
++            { h: "METRIC", c: (s) => s.exposure > 0 ? <span className="mono-cell">{s.rate.toFixed(1)} / 1,000<small>{fmt(s.exposure)} {(UNIT_NOUN[s.unit] || s.unit).split(" ")[1] || UNIT_NOUN[s.unit] || s.unit}</small></span> : <span className="mono-cell">{fmt(s.count)} conversations</span> },
+             { h: "CHANGE", c: (s) => <b className={`chg ${s.severity}`}>{signed(s.growth)}</b> },
+             { h: "SEGMENT", c: (s) => segmentLabelFor(s) },
+             { h: "OWNER", c: (s) => owner(s.id) ? owner(s.id) : !can.manage ? "Unassigned" : <button type="button" className="btn sm" onClick={() => setSignal(s.id, { owner: USER.name }, ["Assigned owner", `${s.name} to ${USER.name}`])}>Assign to me</button> },
+diff --git a/frontend/src/app/RootCauses.jsx b/frontend/src/app/RootCauses.jsx
+index f1e97de..d649b19 100644
+--- a/frontend/src/app/RootCauses.jsx
++++ b/frontend/src/app/RootCauses.jsx
+@@ -12,17 +12,24 @@ export default function RootCauses() {
+   const { stats, signals, now, signalState, setSignal, addNote, createInvestigation, logOutcome, investigations, can } = useStore();
+   const [params, setParams] = useSearchParams();
+   const id = params.get("cluster") || signals[0]?.id || "late-window";
+-  const stat = stats.find((s) => s.id === id) || stats[0];
++  const withData = stats.filter((s) => s.id !== "other" && s.msgs.length);
++  const stat = withData.find((s) => s.id === id) || withData[0] || stats[0];
+   const chain = rootCauseChain(stat, now);
+   const st = signalState[stat.id] || { owner: null, status: "Open", notes: [] };
+   const [note, setNote] = useState("");
+   const [action, setAction] = useState("");
+   const [owner, setOwner] = useState("");
+   const inv = investigations.filter((i) => i.clusterId === stat.id);
++  if (!withData.length) return (
++    <>
++      <PageHeader title="Root Cause Explorer" crumb="Root Causes" meta="Fact, association and hypothesis, kept separate" />
++      <p className="muted">Nothing to analyse yet. Issues appear here when messages arrive.</p>
++    </>
++  );
+   return (
+     <>
+       <PageHeader title="Root Cause Explorer" crumb="Root Causes" meta="Fact, association and hypothesis, kept separate" />
+-      <div className="toolbar"><Select label="Issue" value={stat.id} onChange={(v) => setParams({ cluster: v })} options={stats.filter((s) => s.id !== "other").map((s) => [s.id, `${s.name}${s.isSignal ? ` (${signed(s.growth)})` : ""}`])} /></div>
++      <div className="toolbar"><Select label="Issue" value={stat.id} onChange={(v) => setParams({ cluster: v })} options={withData.map((s) => [s.id, `${s.name}${s.isSignal ? ` (${signed(s.growth)})` : ""}`])} /></div>
+       <div className="split rc">
+         <Panel eyebrow="ROOT CAUSE EXPLORER" title={stat.name} right={<Pill kind={st.status === "Resolved" ? "success" : st.status === "Investigating" ? "warning" : "critical"}>{st.status}</Pill>}>
+           <p className="muted small">Fact, association, hypothesis, kept separate.</p>
 diff --git a/frontend/src/components/charts.jsx b/frontend/src/components/charts.jsx
 index 046a43d..61c67e4 100644
 --- a/frontend/src/components/charts.jsx
@@ -126,7 +388,7 @@ index 046a43d..61c67e4 100644
    );
  }
 diff --git a/frontend/src/lib/analytics.js b/frontend/src/lib/analytics.js
-index 36d82ac..da11a67 100644
+index 36d82ac..24ee0db 100644
 --- a/frontend/src/lib/analytics.js
 +++ b/frontend/src/lib/analytics.js
 @@ -77,7 +77,7 @@ export function clusterStats(messages, now) {
@@ -138,6 +400,23 @@ index 36d82ac..da11a67 100644
      }
      const rate = per1000(count, exposure), baseline = per1000(pcount, exposure), growth = pctChange(count, pcount);
      const urgency = CATEGORY[cl.cat].urgency;
+@@ -119,14 +119,14 @@ export function rootCauseChain(stat, now) {
+   const pair = pairDims.map((d) => byDim[d]).filter(Boolean);
+   const nodes = [];
+   nodes.push({ kind: "observed", title: `${fmt(stat.totalCount)} conversations`, body: `mention this issue ("${stat.name}") in the last 7 days.` });
+-  nodes.push({ kind: "observed", title: `${fmt(stat.exposure)} linked ${UNIT_NOUN[stat.unit]}`, body: `${fmtRate(stat.rate)} vs ${stat.baseline.toFixed(1)} baseline (${signed(stat.growth)}).` });
++  if (stat.exposure > 0) nodes.push({ kind: "observed", title: `${fmt(stat.exposure)} linked ${UNIT_NOUN[stat.unit]}`, body: `${fmtRate(stat.rate)} vs ${stat.baseline.toFixed(1)} baseline (${signed(stat.growth)}).` });
+   if (pair.length) nodes.push({ kind: "associated", row: pair.map((a) => ({ title: a.label, body: `${a.rate.toFixed(1)} / 1,000 vs ${a.rest.toFixed(1)} for the rest` })) });
+   const focus = pair[0] ? stat.msgs.filter((m) => segKey(m, pair[0].dim) === pair[0].key) : stat.msgs;
+   const dsp = stat.unit === "orders" ? topDispatch(focus) : null;
+   if (dsp && dsp.share >= 45) nodes.push({ kind: "associated", row: [{ title: `${dsp.key} dispatch window`, body: `${dsp.share}% of these complaints are for ${dsp.key.toLowerCase()}-dispatched orders` }] });
+   const ctx = { hub: byDim.hub ? byDim.hub.key : "A", courier: byDim.courier ? byDim.courier.key : "X", window: (dsp ? dsp.key : "evening").toLowerCase(), provider: byDim.provider ? byDim.provider.key : "payment", product: byDim.sku ? byDim.sku.label : (stat.seg ? segLabel("sku", stat.seg.key) : "this product"), seller: byDim.seller ? byDim.seller.key : "the seller", channel: (topBy(stat.msgs, "channel") || {}).key || "the storefront" };
+   const hypothesis = stat.cl.hyp.replace(/\{(\w+)\}/g, (_, k) => ctx[k] ?? k);
+-  nodes.push({ kind: "candidate", title: "Investigation candidate", body: hypothesis });
++  if (pair.length === pairDims.length) nodes.push({ kind: "candidate", title: "Investigation candidate", body: hypothesis });
+   return { nodes, ctx, assoc };
+ }
+ export function segmentLabelFor(stat) {
 diff --git a/frontend/src/styles.css b/frontend/src/styles.css
 index 6e15535..918a72c 100644
 --- a/frontend/src/styles.css
